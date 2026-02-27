@@ -1,0 +1,13 @@
+snappy:
+  backends:
+    dompdfBackend:
+      dompdf:
+          options: ~
+      #path: '%env(WKHTMLTOPDF_PATH)%'
+      #options:
+      #  pageOrientation: portrait
+    wkhtmltopdfBackend:
+      wkhtmltopdf:
+          options: ~
+
+

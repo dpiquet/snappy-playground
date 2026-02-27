@@ -1511,21 +1511,26 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     generate_final_classes?: bool|Param, // Default: true
  *     generate_final_entities?: bool|Param, // Default: false
  * }
- * @psalm-type KnpSnappyConfig = array{
- *     temporary_folder?: scalar|Param|null,
- *     process_timeout?: int|Param, // Generator process timeout in seconds.
- *     pdf?: array{
- *         enabled?: bool|Param, // Default: true
- *         binary?: scalar|Param|null, // Default: "wkhtmltopdf"
- *         options?: array<string, scalar|Param|null>,
- *         env?: list<scalar|Param|null>,
- *     },
- *     image?: array{
- *         enabled?: bool|Param, // Default: true
- *         binary?: scalar|Param|null, // Default: "wkhtmltoimage"
- *         options?: array<string, scalar|Param|null>,
- *         env?: list<scalar|Param|null>,
- *     },
+ * @psalm-type SnappyConfig = array{
+ *     backends?: array<string, array{ // Default: []
+ *         dompdf?: array{
+ *             options?: array{
+ *                 pageOrientation?: "landscape"|"portrait"|Param,
+ *                 extraOptions?: array{
+ *                     construct?: mixed, // Configuration passed to Dompdf\Dompdf::__construct().
+ *                     output?: mixed, // Configuration passed to Dompdf\Dompdf::output().
+ *                 },
+ *             },
+ *         },
+ *         wkhtmltopdf?: array{
+ *             options?: array{
+ *                 pageOrientation?: "landscape"|"portrait"|Param,
+ *                 extraOptions?: array<mixed>,
+ *             },
+ *             binary?: scalar|Param|null, // Path or command to run wkdtmltopdf // Default: "wkhtmltopdf"
+ *             timeout?: int|Param, // Timeout (seconds) for wkhtmltopdf command // Default: 60
+ *         },
+ *     }>,
  * }
  * @psalm-type ConfigType = array{
  *     imports?: ImportsConfig,
@@ -1540,7 +1545,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     twig_extra?: TwigExtraConfig,
  *     security?: SecurityConfig,
  *     monolog?: MonologConfig,
- *     knp_snappy?: KnpSnappyConfig,
+ *     snappy?: SnappyConfig,
  *     "when@dev"?: array{
  *         imports?: ImportsConfig,
  *         parameters?: ParametersConfig,
@@ -1557,7 +1562,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         security?: SecurityConfig,
  *         monolog?: MonologConfig,
  *         maker?: MakerConfig,
- *         knp_snappy?: KnpSnappyConfig,
+ *         snappy?: SnappyConfig,
  *     },
  *     "when@prod"?: array{
  *         imports?: ImportsConfig,
@@ -1572,7 +1577,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         twig_extra?: TwigExtraConfig,
  *         security?: SecurityConfig,
  *         monolog?: MonologConfig,
- *         knp_snappy?: KnpSnappyConfig,
+ *         snappy?: SnappyConfig,
  *     },
  *     "when@test"?: array{
  *         imports?: ImportsConfig,
@@ -1588,7 +1593,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         twig_extra?: TwigExtraConfig,
  *         security?: SecurityConfig,
  *         monolog?: MonologConfig,
- *         knp_snappy?: KnpSnappyConfig,
+ *         snappy?: SnappyConfig,
  *     },
  *     ...<string, ExtensionType|array{ // extra keys must follow the when@%env% pattern or match an extension alias
  *         imports?: ImportsConfig,

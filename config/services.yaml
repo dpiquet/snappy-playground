@@ -21,3 +21,9 @@ services:
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
+    Psr\Http\Message\StreamFactoryInterface:
+        class: Nyholm\Psr7\Factory\Psr17Factory
+
+
+    # Fixme: I'd like to be able to remove this line
+    KNPLabs\Snappy\Core\Frontend\HtmlToPdf: '@knplabs.snappy.core.frontend.htmltopdf.dompdfBackend'
